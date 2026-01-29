@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iowa Light Photography</title>
+
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="Iowa Light Photography">
+  <meta name="description" content="Digital and film photography from around Iowa">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://iowalight.com">
+  <meta property="og:title" content="Iowa Light Photography">
+  <meta property="og:description" content="Digital and film photography from around Iowa">
+  <meta property="og:image" content="https://iowalight.com/images/preview.jpg">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://iowalight.com">
+  <meta property="twitter:title" content="Iowa Light Photography">
+  <meta property="twitter:description" content="Digital and film photography from around Iowa">
+  <meta property="twitter:image" content="https://iowalight.com/images/preview.jpg">
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Carrois+Gothic&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-opacity: 0.65;
+      --brand-color: rgb(140 85 17 / var(--brand-opacity));
+
+      --standard-white: 255 255 255;
+      --photo-matte-background-color: rgb(var(--standard-white) / 0.7);
+
+      --background-color-r: 26;
+      --background-color-g: 32;
+      --background-color-b: 42;
+      --background-color: rgb(var(--background-color-r) var(--background-color-g) var(--background-color-b));
+      --text-tip-color: rgb(var(--background-color-r) var(--background-color-g) var(--background-color-b) / 0.85);
+
+      --icon-film-white: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(255, 255, 255)" viewBox="0 0 16 16"%3E%3Cpath d="M0 1a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1zm4 0v6h8V1zm8 8H4v6h8zM1 1v2h2V1zm2 3H1v2h2zM1 7v2h2V7zm2 3H1v2h2zm-2 3v2h2v-2zM15 1h-2v2h2zm-2 3v2h2V4zm2 3h-2v2h2zm-2 3v2h2v-2zm2 3h-2v2h2z"/%3E%3C/svg%3E');
+      --icon-digital-white: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(255, 255, 255)" viewBox="0 0 16 16"%3E%3Cpath d="M15 12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h1.172a3 3 0 0 0 2.12-.879l.83-.828A1 1 0 0 1 6.827 3h2.344a1 1 0 0 1 .707.293l.828.828A3 3 0 0 0 12.828 5H14a1 1 0 0 1 1 1zM2 4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1.172a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 9.172 2H6.828a2 2 0 0 0-1.414.586l-.828.828A2 2 0 0 1 3.172 4z"/%3E%3Cpath d="M8 11a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5m0 1a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M3 6.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0"/%3E%3C/svg%3E');
+    }
+
+    html,
+    body {
+      background-color: var(--background-color);
+      background-image: url('paper_printer_001.png');
+      background-blend-mode: soft-light;
+      padding: 0;
+      margin: 0;
+      font-family: "Carrois Gothic", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+
+      font-size: clamp(12px, 1.5vw, 18px);
+    }
+
+    body {
+      padding: 0 2.5vw;
+    }
+
+    #photography-app-container {
+      width: 95vw;
+      min-height: 100vh;
+      box-sizing: border-box;
+      background-image: url('paper.png');
+      background-repeat: repeat;
+      overflow-y: hidden;
+      padding: 0 0.1vw;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      justify-items: start;
+      gap: 10px;
+      height: 100%;
+      width: 99%;
+      border-left: 1px dashed rgb(44 52 63 / 1.0);
+    }
+
+    #title {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+
+      margin: 0;
+      padding: 0;
+      padding-top: 0.25vw;
+      color: var(--brand-color);
+    }
+
+    .icon {
+      width: 26px;
+      fill: var(--brand-color);
+      filter: blur(0.2px)
+    }
+
+    .column1 {
+      position: fixed;
+      top: 0;
+      mix-blend-mode: color-burn;
+    }
+
+    .column2 {
+      grid-column: 2 / 10;
+    }
+
+    .portfolio-item {
+      width: 85%;
+      background-color: var(--photo-matte-background-color);
+      background-blend-mode: hard-light;
+      margin: 5vh 8vw;
+      padding: 5vw ;
+      box-sizing: border-box;
+      position: relative
+    }
+
+    .portfolio-item:first-child {
+      margin-top: 1vh;
+    }
+
+    .portfolio-photograph {
+      width: 100%;
+    }
+
+    .portfolio-tip {
+      position: absolute;
+      bottom: 11.5%;
+      right: 8.5%;
+      margin: 0;
+      padding: 0;
+      text-align: right;
+      color: rgb(var(--standard-white));
+      text-shadow: 1px 1px 4px rgb(0 0 0 / 0.7);
+    }
+
+    .smaller-text {
+      font-size: 0.8em;
+    }
+
+    .make-italics {
+      font-style: italic;
+    }
+
+    .camera-film::before {
+      content: '';
+      background-image: var(--icon-film-white);
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      transform: scale(0.8);
+      transform-origin: bottom left;
+    }
+
+    .camera-digital::before {
+      content: '';
+      background-image: var(--icon-digital-white);
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      transform: translate(-3px, 2px);
+      transform-origin: bottom left;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="photography-app-container">
+    <div class="grid-container">
+      <div class="column1">
+        <h1 id="title"><span class="icon-container">
+            <svg viewBox="0 0 300 200" version="1.1" class="icon" xmlns="http://www.w3.org/2000/svg"
+              xmlns:svg="http://www.w3.org/2000/svg">
+              <path
+                d="m 244.23,0.00044 c -0.1264,-5.2e-4 -0.2616,0.006 -0.4053,0.0227 c -81.2111,-2e-4 -162.4223,-3e-4 -243.63344,-5e-4 c -2.7977,4.38344 3.186,6.28045 2.5787,10.17636 c -0.9964,3.39276 -4.0171,3.82649 -0.9765,8.48566 c 4.742,-0.66894 4.382,4.90665 4.2015,8.43841 c -4.7846,1.54261 0.01,6.34908 -3.2639,9.36815 c -0.4065,3.69272 -2.9859,6.78404 -4.293,10.04703 c -1.809,4.13684 2.43,5.55291 4.6231,8.95293 c 2.2684,3.48603 0.4282,8.3507 5.328,9.5 c 1.0759,2.92749 -2.5559,7.86905 1.5884,10.88523 c 3.0948,3.20267 -1.3299,7.01713 2.9697,10.18771 c 2.71444,2.61433 1.5397,7.81368 4.61574,8.45415 c 4.9264,0.78323 0.6657,5.47761 3.7386,8.63912 c 2.6722,3.24112 1.6478,6.58994 0.1983,10.42331 c 0.9166,3.24274 0.1289,8.15561 3.3037,10.44594 c 2.5215,2.85494 6.9862,3.17194 4.9207,8.12656 c -0.3113,3.33526 1.0998,6.77214 1.1196,11.21629 c 3.24,1.35399 1.0657,6.57481 2.1773,10.01452 c 0.9653,3.56716 2.8869,7.37629 0.7988,10.80162 c 1.6018,4.33147 -4.2337,6.97389 0.639,10.56402 c 3.5756,2.36014 3.5384,7.34317 8.9284,5.70184 c 59.3554,1.42678 118.7587,0.47007 178.0849,-1.6996 c 2.4982,3.2123 5.2668,4.57766 6.9587,8.51272 c 2.7742,1.81157 4.1329,7.27943 8.9766,4.7377 c 2.8429,-1.84594 1.5854,-7.95513 0.7516,-10.67861 c 2.5817,-5.4085 11.4666,-2.07341 12.7924,-8.64505 c -0.057,-4.80004 1.7295,-9.10788 5.6242,-12.0437 c 2.2526,-4.68649 3.1624,-11.55694 -0.5451,-15.68491 c -4.1698,-2.15938 -5.7586,-6.00344 -3.2162,-10.0234 c -0.4105,-5.62326 4.0318,-5.18424 7.7586,-5.9675 c 4.0738,-2.27205 9.6153,0.39327 12.907,-3.78089 c 3.7949,-1.72818 8.2353,-1.297 10.9773,-5.10663 c 3.0193,-2.53853 1.1689,-8.06671 4.0726,-10.91475 c 4.5856,-1.46539 5.2059,-5.85191 5.8858,-10.00076 c 0.5152,-3.762 0.4241,-7.39659 -0.3152,-11.29846 c -0.4556,-3.62486 -5.6716,-5.44849 -8.8895,-7.28929 c -4.3766,-2.65417 -1.3872,-7.99267 -5.7727,-10.8075 c -2.3843,-2.52214 -8.033,-4.0472 -7.3916,-7.76844 c -0.084,-3.70027 -3.0171,-8.52033 -6.9292,-9.23385 c -5.1742,-1.46347 -12.6791,-2.70724 -12.7137,-9.56787 c -0.8802,-4.20467 -3.9593,-7.07137 -3.866,-11.57393 c -1.1266,-4.43498 -0.3607,-8.83115 2.8344,-12.19766 c 4.2172,-3.49355 -0.7912,-7.67015 -4.0131,-9.6151 c -3.345,-2.01945 0.795,-9.78805 -3.1291,-9.80398 z" />
+            </svg>
+          </span>Iowa Light</h1>
+      </div>
+      <div class="column2">
+        <div class="portfolio-item">
+          <img class="portfolio-photograph" src="images/5P7A0048.jpg" />
+          <p class="portfolio-tip camera-digital" data-camera-media="Canon R5">August 2025<br /><span
+              class="smaller-text make-italics">77mm - f/5.6 - 1/125s</span></p>
+        </div>
+        <div class="portfolio-item">
+          <img class="portfolio-photograph" src="images/5P7A0990.jpg" />
+          <p class="portfolio-tip camera-digital" data-camera-media="Canon R5">December 2025<br /><span
+              class="smaller-text make-italics">70mm - f/11 - 1/90s</span></p>
+        </div>
+        <div class="portfolio-item">
+          <img class="portfolio-photograph" src="images/5P7A0988.jpg" />
+          <p class="portfolio-tip camera-digital" data-camera-media="Canon R5">December 2025<br /><span
+              class="smaller-text make-italics">50mm - f/11 - 1/90s</span></p>
+        </div>
+        <div class="portfolio-item">
+          <img class="portfolio-photograph" src="images/5P7A0995.jpg" loading="lazy" />
+          <p class="portfolio-tip camera-digital" data-camera-media="Canon R5">December 2025<br /><span
+              class="smaller-text make-italics">50mm - f/11 - 1/125s</span></p>
+        </div>
+        <div class="portfolio-item">
+          <img class="portfolio-photograph" src="images/5P7A0797.jpg" loading="lazy" />
+          <p class="portfolio-tip camera-digital" data-camera-media="Canon R5">November 2025<br /><span
+              class="smaller-text make-italics">47mm - f/6.7 - 1/350s</span></p>
+        </div>
+        <div class="portfolio-item">
+          <img class="portfolio-photograph" src="images/5P7A0802.jpg" loading="lazy" />
+          <p class="portfolio-tip camera-digital" data-camera-media="Canon R5">November 2025<br /><span
+              class="smaller-text make-italics">61mm - f/6.7 - 1/500s</span></p>
+        </div>
+        <div class="portfolio-item">
+          <img class="portfolio-photograph" src="images/5P7A0418.jpg" loading="lazy" />
+          <p class="portfolio-tip camera-digital" data-camera-media="Canon R5">October 2025<br /><span
+              class="smaller-text make-italics">100mm - f/5.6 - 1/180s</span></p>
+        </div>
+        <div class="portfolio-item">
+          <img class="portfolio-photograph" src="images/5P7A0764.jpg" loading="lazy" />
+          <p class="portfolio-tip camera-digital" data-camera-media="Canon R5">October 2025<br /><span
+              class="smaller-text make-italics">105mm - f/11 - 1/125s</span></p>
+        </div>
+        <div class="portfolio-item">
+          <img class="portfolio-photograph" src="images/a0.jpg" loading="lazy" />
+          <p class="portfolio-tip camera-film" data-camera-media="Fujifilm 400">May 2024<br /><span
+              class="smaller-text make-italics">50mm</span></p>
+        </div>
+        <div class="portfolio-item">
+          <img class="portfolio-photograph" src="images/a00.jpg" loading="lazy" />
+          <p class="portfolio-tip camera-film" data-camera-media="Fujifilm 400">April 2024<br /><span
+              class="smaller-text make-italics">50mm</span></p>
+        </div>
+        <div class="portfolio-item">
+          <img class="portfolio-photograph" src="images/a000.jpg" loading="lazy" />
+          <p class="portfolio-tip camera-film" data-camera-media="Kodak Gold 200">November 2024<br /><span
+              class="smaller-text make-italics">50mm</span></p>
+        </div>
+        <div class="portfolio-item">
+          <img class="portfolio-photograph" src="images/a1.jpg" loading="lazy" />
+          <p class="portfolio-tip camera-film" data-camera-media="Kodak Gold 200">May 2024<br /><span
+              class="smaller-text make-italics">50mm</span></p>
+        </div>
+        <div class="portfolio-item">
+          <img class="portfolio-photograph" src="images/a2.jpg" loading="lazy" />
+          <p class="portfolio-tip camera-film" data-camera-media="Kodak Gold 200">May 2024<br /><span
+              class="smaller-text make-italics">50mm</span></p>
+        </div>
+        <div class="portfolio-item">
+          <img class="portfolio-photograph" src="images/a3.jpg" loading="lazy" />
+          <p class="portfolio-tip camera-film" data-camera-media="Fujifilm 400">May 2024<br /><span
+              class="smaller-text make-italics">50mm</span></p>
+        </div>
+        <div class="portfolio-item">
+          <img class="portfolio-photograph" src="images/a4.jpg" loading="lazy" />
+          <p class="portfolio-tip camera-film" data-camera-media="Fujifilm 400">May 2024<br /><span
+              class="smaller-text make-italics">50mm</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="footer" style="text-align: center; padding: 2vh 0; color: rgb(var(--standard-white)); font-size: 0.9em;">
+    &copy; 2016-2025 Iowa Light Photography
+  </div>
+</body>
+
+</html>

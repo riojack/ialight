@@ -1,0 +1,9 @@
+# Created by .ignore support plugin (hsz.mobi)
+images/
+.idea/
+node_modules/
+dist
+sheets/backups
+art
+npm-debug.log
+.DS_Store
